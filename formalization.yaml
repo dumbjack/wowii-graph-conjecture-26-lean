@@ -1,0 +1,83 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 26 Disproof in Lean 4"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the disproof of Written on the
+    Wall II Conjecture 26 (WrittenOnTheWallII.GraphConjecture26.conjecture26):
+    exhibits a 163-vertex connected graph formed from two cliques of orders 82
+    and 81 with half-graph cross edges, having at least 82 distinct vertex
+    degrees (so ceil(1 + dd^(1/4)) >= 5) while every induced bipartite subgraph
+    has at most 4 vertices. Matches
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture26.lean in
+    google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C07"]
+
+sources:
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 26"
+    authors: ["Ermelinda DeLaViña"]
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "website"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "Conjecture 26 of the Written on the Wall II register of Graffiti.pc conjectures, closed by counterexample."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/WrittenOnTheWallII/GraphConjecture26.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture26.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors WrittenOnTheWallII.GraphConjecture26.conjecture26 and SimpleGraph.largestInducedBipartiteSubgraphSize verbatim."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture26.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
+
+status:
+  scope: >-
+    Unconditionally proves WrittenOnTheWallII.GraphConjecture26.conjecture26 by
+    constructing a connected 163-vertex counterexample on Fin 82 ⊕ Fin 81
+    consisting of a clique of size 82 and a clique of size 81 with cross edges
+    (i, j) whenever j < i. Proves degree(inl i) = 81 + i, giving at least 82
+    distinct degrees and ceil(1 + dd^(1/4)) >= 5, while any 2-colorable induced
+    subgraph takes at most 2 vertices from each clique so b(G) <= 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon"]
+      framework: "Agent workflow for Lean 4 proof generation, debugging and verification"
+      tool_setup: "Lean 4.36.0 build, pp.all statement identity check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize WrittenOnTheWallII.GraphConjecture26.conjecture26 in Lean 4.36.0."
+  spend_usd: "not tracked"
+  notes: "Hong Haomiao (洪浩淼, @dumbjack) directed the project, organized the agent workflow, provided computing resources and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Agents compared the statements with Formal Conjectures and ran the Lean checks. No independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None; Challenge.lean mirrors WrittenOnTheWallII.GraphConjecture26.conjecture26 and SimpleGraph.largestInducedBipartiteSubgraphSize verbatim from FormalConjectures/WrittenOnTheWallII/GraphConjecture26.lean and FormalConjecturesForMathlib."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero warnings in Solution, pp.all exact type identity with Challenge, and only the three standard Lean axioms."
+
+alignment:
+  namespace: WrittenOnTheWallII.GraphConjecture26
+  statements:
+    - source: "Formal Conjectures WrittenOnTheWallII.GraphConjecture26.conjecture26"
+      lean: "WrittenOnTheWallII.GraphConjecture26.conjecture26"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "Ermelinda DeLaViña (Written on the Wall II), Formal Conjectures authors, Lean and Mathlib contributors."
